@@ -16,7 +16,7 @@ on the right engine:
 | | |
 |---|---|
 | [SETUP.md](SETUP.md) | Prepare the machine: Lemonade, models, router files, OpenCode |
-| [WORKSHOP.md](WORKSHOP.md) | The workshop, step by step |
+| [WORKSHOP_STORY.md](WORKSHOP_STORY.md) | The workshop, step by step |
 | [router/space-router.json](router/space-router.json) | Router policy: keyword rule + Gemma judge |
 | [router/trackb-space-router-npu.json](router/trackb-space-router-npu.json) | Same policy plus the NPU question rule |
 | [scripts/routing-report.py](scripts/routing-report.py) | Per-prompt report: which model answered, and whether a keyword or Gemma decided |

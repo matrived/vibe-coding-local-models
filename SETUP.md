@@ -86,4 +86,4 @@ git clone https://github.com/matrived/vibe-coding-local-models ~/vibe-coding-loc
 cp ~/vibe-coding-local-models/router/*.json ~/space-battle-agentic-game-dev/
 ```
 
-That's it. Continue with [WORKSHOP.md](WORKSHOP.md).
+That's it. Continue with [WORKSHOP_STORY.md](WORKSHOP_STORY.md).

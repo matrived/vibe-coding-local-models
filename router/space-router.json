@@ -1,0 +1,60 @@
+{
+ "version": "1",
+ "model_name": "user.Space-Router",
+ "recipe": "collection.router",
+ "do_not_upgrade": true,
+ "components": [
+  "user.Qwen3.6-35B-A3B-NoThinking",
+  "user.Qwen3.5-9B-NoThinking",
+  "user.Gemma4-E4B-QAT-GGUF-NoThinking"
+ ],
+ "routing": {
+  "candidates": [
+   "user.Qwen3.6-35B-A3B-NoThinking",
+   "user.Qwen3.5-9B-NoThinking"
+  ],
+  "default_model": "user.Qwen3.6-35B-A3B-NoThinking",
+  "classifiers": [
+   {
+    "id": "change-size",
+    "type": "llm",
+    "model": "user.Gemma4-E4B-QAT-GGUF-NoThinking",
+    "prompt": "Classify a coding request for a browser space-shooter game. SMALL: one small cosmetic tweak to how something looks (a color, HUD text, one effect, a ring, a trail, an animation). BIG: everything else - new game mechanics, physics, collision, input, scoring or level logic, enemy behaviour, bosses, requests with several features, fixing an error or bug (any message about an error, the console, a black or frozen page), and any message that continues earlier work such as Continue if you have next steps. Reply with exactly one label.",
+    "labels": [
+     "SMALL",
+     "BIG"
+    ],
+    "default_label": "BIG",
+    "on_error": "match_false"
+   }
+  ],
+  "rules": [
+   {
+    "id": "ui-to-qwen9b",
+    "match": {
+     "keywords_any": [
+      "ui-renderer",
+      "visuals only"
+     ]
+    },
+    "route_to": "user.Qwen3.5-9B-NoThinking"
+   },
+   {
+    "id": "judge-small-to-qwen9b",
+    "match": {
+     "all": [
+      {
+       "max_chars": 4000
+      },
+      {
+       "classifier": "change-size",
+       "label": "SMALL",
+       "min_score": 0.5
+      }
+     ]
+    },
+    "route_to": "user.Qwen3.5-9B-NoThinking"
+   }
+  ]
+ }
+}
